@@ -55,12 +55,12 @@ window.claude={use:async n=>{
     if(MF_LOCAL.ios&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}
     const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
   return null}};
-// Versiones nuevas: se buscan al abrir y al volver a la app, se bajan por detrás y entran la próxima vez que vuelves o la abres (nunca con un formulario abierto)
+// Versiones nuevas: se buscan al abrir y al volver a la app, se bajan por detrás y entran la próxima vez que vuelves o la abres (nunca con un formulario abierto ni antes de que la nueva termine de activarse: recargar justo ahí puede dejar la pantalla en blanco)
 if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
   const sw=navigator.serviceWorker;let habia=!!sw.controller,lista=false;
   sw.addEventListener('controllerchange',()=>{lista=habia;habia=true});
   addEventListener('load',async()=>{try{const r=await sw.register('sw.js'),busca=()=>r.update().catch(()=>{});busca();
-    document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(lista&&!document.querySelector('dialog[open]'))location.reload();else busca()})}catch{}});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(lista&&sw.controller?.state==='activated'&&!document.querySelector('dialog[open]'))location.reload();else busca()})}catch{}});
 }
 }
 </script>
