@@ -1,4 +1,4 @@
-const V='mf-58419f79bf',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const V='mf-030b44e156',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mf-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // Abre al tiro desde el teléfono; la versión nueva se baja por detrás y se usa la próxima vez
